@@ -1,0 +1,29 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Wildtruhe">
+<meta name="theme-color" content="#2f4a34"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png">
+<title>Wildtruhe</title><style>
+:root{--bg:#f4f2ec;--c:#fff;--t:#1d231e;--g:#2f4a34}
+@media(prefers-color-scheme:dark){:root{--bg:#141815;--c:#212722;--t:#eceee9;--g:#4f7a57}}
+*{box-sizing:border-box}body{margin:0;font:16px -apple-system,sans-serif;background:var(--bg);color:var(--t);padding:env(safe-area-inset-top) 14px 90px}
+.card{background:var(--c);border-radius:14px;padding:12px;margin:10px 0}
+input,select,button{font:inherit;width:100%;padding:12px;border-radius:10px;border:1px solid #8886;background:var(--c);color:var(--t);margin-top:4px}
+button{background:var(--g);color:#fff;border:0}button.s{background:transparent;color:var(--t);border:1px solid #8886}
+.row{display:flex;gap:8px}label{display:block;margin-top:8px}small{opacity:.7}.old{color:#d0453a}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--c)}
+section{display:none}section.on{display:block}video,canvas.q{width:100%;border-radius:12px}
+</style></head><body>
+<h2>🦌 Wildtruhe</h2>
+<section id="list"><input id="q" placeholder="Suchen …"><div id="sum" class="card"></div><div id="items"></div>
+<div class="row"><button class="s" id="exp">Sichern</button><button class="s" id="impb">Laden</button></div><input type="file" id="imp" accept=".json" hidden></section>
+<section id="form"><form id="f" class="card">
+<label>Wildart<select id="art"></select></label><label>Produkt<select id="prod"></select></label>
+<label id="ow" hidden>Bezeichnung<input id="other"></label>
+<div class="row"><label style="flex:1">Gewicht (g)<input id="g" type="number" inputmode="numeric" min="1" required></label><label style="flex:1">Anzahl Pakete<input id="n" type="number" inputmode="numeric" min="1" value="1" required></label></div>
+<label>Eingefroren am<input id="d" type="date" required></label><label>Verbrauchen bis<input id="bis" type="date" required></label>
+<label>Notiz<input id="note"></label><button>Speichern</button></form></section>
+<section id="scan"><div class="card"><button id="cam">QR-Code scannen</button><video id="v" playsinline muted hidden></video>
+<button id="ocrb">Etikett fotografieren (Texterkennung)</button><input type="file" id="ocr" accept="image/*" capture="environment" hidden><p id="st"></p></div></section>
+<section id="lab"><div class="card"><canvas class="q" id="lc" width="600" height="360"></canvas><button id="share">Teilen / Drucken</button><button class="s" id="back">Zurück</button></div></section>
+<nav><button data-t="list">Bestand</button><button data-t="form">＋ Neu</button><button data-t="scan">Scannen</button></nav>
+<script src="lib/qrcode.js"></script><script src="lib/jsQR.js"></script><script src="app.js"></script></body></html>
